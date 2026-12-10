@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculadora online com operações básicas e funções científicas.">
+    <title>Calculadoras</title>
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 24px;
+            box-sizing: border-box;
+            display: grid;
+            place-items: center;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background:
+                radial-gradient(ellipse at 8% 12%, rgb(12 113 239 / 45%), #03779194 28%), radial-gradient(ellipse at 92% 88%, rgb(9 196 209 / 40%), #32c4fb 30%), #033d37;
+
+        }
+
+        main {
+            width: min(100%, 520px);
+            padding: 32px;
+            box-sizing: border-box;
+            border: 1px solid #80dff0;
+            border-top: 4px solid #80dff0;
+            border-radius: 16px;
+            background: #80dff0;
+            box-shadow: 0 18px 45px rgb(15 23 42 / 9%);
+        }
+
+        .etiqueta {
+            display: inline-block;
+            margin-bottom: 12px;
+            color: #1e40af;
+            font-size: 0.72rem;
+            font-weight: bold;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            color: #1e293b;
+            font-size: 1.75rem;
+        }
+
+        .descricao {
+            margin: 0;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        .operacao {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+            align-items: end;
+            gap: 12px;
+            margin: 26px 0 20px;
+        }
+
+        label {
+            display: grid;
+            gap: 8px;
+            color: #334155;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            color: #1e293b;
+            background: #f8fafc;
+            font: inherit;
+            font-size: 1.1rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input[type="number"]:focus {
+            border-color: #2563eb;
+            outline: 3px solid #1e40af;
+            outline-offset: 2px;
+        }
+
+        .sinal {
+            display: grid;
+            width: 36px;
+            height: 36px;
+            margin-bottom: 4px;
+            place-items: center;
+            border-radius: 50%;
+            background: #eff6ff;
+            color: #2563eb;
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+
+        .menu-operacoes {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 24px;
+        }
+
+        .menu-operacoes button {
+            padding: 10px 8px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #334155;
+        }
+
+        .menu-operacoes button:hover {
+            border-color: #93c5fd;
+            background: #eff6ff;
+            color: #1d4ed8;
+            box-shadow: none;
+        }
+
+        .menu-operacoes button[aria-pressed="true"] {
+            border-color: #2563eb;
+            background: #2563eb;
+            color: #fff;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px 16px;
+            border: 0;
+            border-radius: 10px;
+            background: #2563eb;
+            color: #fff;
+            font: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s, box-shadow 0.2s, transform 0.2s;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+            box-shadow: 0 6px 14px rgb(37 99 235 / 22%);
+            transform: translateY(-1px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:focus-visible {
+            outline: 3px solid #1e40af;
+            outline-offset: 3px;
+        }
+
+        #res {
+            min-height: 24px;
+            margin-top: 20px;
+            padding: 14px;
+            border-left: 3px solid #3b82f6;
+            border-radius: 10px;
+            background: #eff6ff;
+            color: #334155;
+            line-height: 1.5;
+        }
+
+        #res strong {
+            color: #1d4ed8;
+            white-space: nowrap;
+        }
+
+        .cientifica {
+            margin-top: 28px;
+            padding-top: 24px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        h2 {
+            margin: 0 0 8px;
+            color: #1e293b;
+            font-size: 1.25rem;
+        }
+
+        .cientifica .descricao {
+            margin-bottom: 18px;
+        }
+
+        .cientifica input {
+            margin-top: 8px;
+        }
+
+        .funcoes {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .rotulo-operacoes {
+            margin: 24px 0 -16px;
+            color: #334155;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .funcoes button {
+            padding: 11px 8px;
+            border: 1px solid #dbe3ee;
+            background: #f8fafc;
+            color: #334155;
+        }
+
+        .funcoes button:hover {
+            border-color: #bfdbfe;
+            background: #eff6ff;
+            color: #1d4ed8;
+            box-shadow: none;
+        }
+
+        #resultadoCientifico {
+            min-height: 24px;
+            margin-top: 14px;
+            padding: 12px;
+            border-left: 3px solid #94a3b8;
+            border-radius: 8px;
+            background: #f8fafc;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        #resultadoCientifico strong {
+            color: #1d4ed8;
+            white-space: nowrap;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
+
+        @media (max-width: 420px) {
+            main {
+                padding: 24px 20px;
+            }
+
+            .operacao {
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <header>
+            <span class="etiqueta">Ferramenta de cálculo</span>
+            <h1>Calculadora</h1>
+            <p class="descricao">Escolha uma operação e informe dois valores.</p>
+        </header>
+
+        <p class="rotulo-operacoes" id="rotulo-operacoes">Operação</p>
+        <div class="menu-operacoes" role="group" aria-labelledby="rotulo-operacoes">
+            <button type="button" class="botao-operacao" data-operacao="somar" aria-pressed="true" onclick="selecionarOperacao('somar')">Somar</button>
+            <button type="button" class="botao-operacao" data-operacao="subtrair" aria-pressed="false" onclick="selecionarOperacao('subtrair')">Subtrair</button>
+            <button type="button" class="botao-operacao" data-operacao="multiplicar" aria-pressed="false" onclick="selecionarOperacao('multiplicar')">Multiplicar</button>
+            <button type="button" class="botao-operacao" data-operacao="dividir" aria-pressed="false" onclick="selecionarOperacao('dividir')">Dividir</button>
+        </div>
+
+        <div class="operacao">
+            <label for="txtn1">
+                Primeiro número
+                <input type="number" name="txtn1" id="txtn1">
+            </label>
+            <span class="sinal" id="sinalOperacao" aria-hidden="true">+</span>
+            <label for="txtn2">
+                Segundo número
+                <input type="number" name="txtn2" id="txtn2">
+            </label>
+        </div>
+
+        <button type="button" onclick="calcularOperacao()">Calcular</button>
+        <div id="res" role="status" aria-live="polite" aria-atomic="true">O resultado aparecerá aqui.</div>
+
+        <section class="cientifica" aria-labelledby="titulo-cientifica">
+            <h2 id="titulo-cientifica">Calculadora científica</h2>
+            <p class="descricao">Informe um valor. As funções trigonométricas usam graus.</p>
+
+            <label for="valorCientifico">
+                Valor
+                <input type="number" step="any" id="valorCientifico">
+            </label>
+
+            <div class="funcoes" role="group" aria-label="Funções científicas">
+                <button type="button" aria-label="Calcular seno em graus" onclick="calcularCientifica('sin')">sen</button>
+                <button type="button" aria-label="Calcular cosseno em graus" onclick="calcularCientifica('cos')">cos</button>
+                <button type="button" aria-label="Calcular tangente em graus" onclick="calcularCientifica('tan')">tan</button>
+                <button type="button" aria-label="Calcular raiz quadrada" onclick="calcularCientifica('sqrt')">√x</button>
+                <button type="button" aria-label="Elevar ao quadrado" onclick="calcularCientifica('square')">x²</button>
+                <button type="button" aria-label="Calcular logaritmo na base 10" onclick="calcularCientifica('log')">log₁₀</button>
+            </div>
+
+            <div id="resultadoCientifico" role="status" aria-live="polite" aria-atomic="true">O resultado aparecerá aqui.</div>
+        </section>
+    </main>
+
+    <script>
+        let operacaoSelecionada = 'somar';
+
+        function selecionarOperacao(operacao) {
+            const simbolos = {
+                somar: '+',
+                subtrair: '−',
+                multiplicar: '×',
+                dividir: '÷'
+            };
+
+            operacaoSelecionada = operacao;
+            document.getElementById('sinalOperacao').textContent = simbolos[operacao];
+
+            document.querySelectorAll('.botao-operacao').forEach((botao) => {
+                botao.setAttribute('aria-pressed', botao.dataset.operacao === operacao);
+            });
+        }
+
+        function calcularOperacao() {
+            const tn1 = document.getElementById('txtn1');
+            const tn2 = document.getElementById('txtn2');
+            const res = document.getElementById('res');
+
+            if (tn1.value.trim() === '' || tn2.value.trim() === '') {
+                res.textContent = 'Digite os dois valores para continuar.';
+                return;
+            }
+
+            const n1 = Number(tn1.value);
+            const n2 = Number(tn2.value);
+            if (!Number.isFinite(n1) || !Number.isFinite(n2)) {
+                res.textContent = 'Digite números válidos.';
+                return;
+            }
+
+            const operacoes = {
+                somar: { nome: 'soma', calcular: () => n1 + n2 },
+                subtrair: { nome: 'subtração', calcular: () => n1 - n2 },
+                multiplicar: { nome: 'multiplicação', calcular: () => n1 * n2 },
+                dividir: { nome: 'divisão', calcular: () => n1 / n2 }
+            };
+
+            if (operacaoSelecionada === 'dividir' && n2 === 0) {
+                res.textContent = 'Não é possível dividir por zero.';
+                return;
+            }
+
+            const operacao = operacoes[operacaoSelecionada];
+            const resultado = operacao.calcular();
+            if (!Number.isFinite(resultado)) {
+                res.textContent = 'O resultado não pode ser representado.';
+                return;
+            }
+
+            res.innerHTML = `O resultado da ${operacao.nome} entre ${n1} e ${n2} é <strong>${resultado} 🧮</strong>`;
+        }
+
+        function calcularCientifica(funcao) {
+            const campo = document.getElementById('valorCientifico');
+            const res = document.getElementById('resultadoCientifico');
+
+            if (campo.value.trim() === '') {
+                res.textContent = 'Digite um valor para continuar.';
+                return;
+            }
+
+            const valor = Number(campo.value);
+            if (!Number.isFinite(valor)) {
+                res.textContent = 'Digite um número válido.';
+                return;
+            }
+
+            let resultado;
+            let operacao;
+
+            switch (funcao) {
+                case 'sin':
+                    operacao = `sen(${valor}°)`;
+                    resultado = Math.sin(valor * Math.PI / 180);
+                    break;
+                case 'cos':
+                    operacao = `cos(${valor}°)`;
+                    resultado = Math.cos(valor * Math.PI / 180);
+                    break;
+                case 'tan': {
+                    const radianos = valor * Math.PI / 180;
+                    if (Math.abs(Math.cos(radianos)) < 1e-12) {
+                        res.textContent = 'A tangente não está definida para esse ângulo.';
+                        return;
+                    }
+                    operacao = `tan(${valor}°)`;
+                    resultado = Math.tan(radianos);
+                    break;
+                }
+                case 'sqrt':
+                    if (valor < 0) {
+                        res.textContent = 'Não é possível calcular a raiz real de um número negativo.';
+                        return;
+                    }
+                    operacao = `√${valor}`;
+                    resultado = Math.sqrt(valor);
+                    break;
+                case 'square':
+                    operacao = `${valor}²`;
+                    resultado = valor ** 2;
+                    break;
+                case 'log':
+                    if (valor <= 0) {
+                        res.textContent = 'O logaritmo só aceita valores maiores que zero.';
+                        return;
+                    }
+                    operacao = `log₁₀(${valor})`;
+                    resultado = Math.log10(valor);
+                    break;
+                default:
+                    res.textContent = 'Operação não reconhecida.';
+                    return;
+            }
+
+            if (!Number.isFinite(resultado)) {
+                res.textContent = 'O resultado não pode ser representado.';
+                return;
+            }
+
+            const valorFormatado = Math.abs(resultado) < 1e-12
+                ? 0
+                : Number(resultado.toPrecision(10));
+            res.innerHTML = `${operacao} = <strong>${valorFormatado} 🧮</strong>`;
+        }
+    </script>
+</body>
+</html>
